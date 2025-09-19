@@ -8,9 +8,20 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
+use Laravel\Passport\Client;
 
 class ProfileController extends Controller
 {
+
+
+   public function index()
+    {
+        // ambil semua client dari tabel oauth_clients
+        $clients = Client::all();
+// dd($clients);
+        return view('dashboard', compact('clients'));
+    }
+
     /**
      * Display the user's profile form.
      */
